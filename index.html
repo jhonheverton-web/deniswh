@@ -211,7 +211,7 @@ footer b{color:#aeb7c2;display:block;margin-bottom:6px;letter-spacing:.06em}
   try{fbq('track','Lead',{value:1,currency:'BRL'},{eventID:'lplead_'+id});fbq('track','Purchase',{value:1,currency:'BRL'},{eventID:'lp_'+id})}catch(e){}}
  window.etrkFall=FALL;
  /*PORTAS: 1) href = link do grupo (sem JS abre direto) 2) rastreio trk/c 3) se em 2,5s a página ainda estiver aberta, vai direto pro grupo 4) sem script de rastreio, vai direto*/
- function go(u){var t0=Date.now();try{location.href=u}catch(e){location.href=FALL}setTimeout(function(){if(!document.hidden&&Date.now()-t0<9000)location.href=FALL},2500)}
+ function go(u){if(window.etrkDir)return window.etrkDir(u);var t0=Date.now();try{location.href=u}catch(e){location.href=FALL}setTimeout(function(){if(!document.hidden&&Date.now()-t0<9000)location.href=FALL},2500)}
  window.etrkGo=go;
  document.querySelectorAll('.cta').forEach(function(a){a.href=FALL;a.addEventListener('click',function(e){e.preventDefault();track();setTimeout(function(){var f=window.etrkLink;go(f?f('cta'):FALL)},120)})});
 })();
